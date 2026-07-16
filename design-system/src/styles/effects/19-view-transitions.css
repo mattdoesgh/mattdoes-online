@@ -1,0 +1,68 @@
+/* ── View Transitions ────────────────────────────
+   <meta name="view-transition" content="same-origin"> in base.js opts the
+   document into cross-document fades on supported browsers (Chrome 126+).
+   The default 250ms fade is a touch laggy for a text site — tighten to
+   180ms and respect prefers-reduced-motion. The pseudo-elements only exist
+   on supporting browsers, so this block is a no-op everywhere else. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .18s;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Room vocabulary: navigation is the trigger. The content snapshot makes one
+   short registration shift while stable chrome keeps its own named surface. */
+@keyframes room-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-.25rem, 0, 0) scale(.995);
+    clip-path: inset(.2rem 0 0 .25rem);
+  }
+}
+
+@keyframes room-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(.45rem, 0, 0) scale(.99);
+    clip-path: inset(0 .35rem .25rem 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0);
+  }
+}
+
+::view-transition-old(room) {
+  animation: var(--motion-duration-standard) var(--motion-easing-standard) both room-exit;
+}
+
+::view-transition-new(room) {
+  animation: var(--motion-duration-standard) var(--motion-easing-standard) both room-enter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(room),
+  ::view-transition-new(room) {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(topbar),
+  ::view-transition-new(topbar),
+  ::view-transition-old(site-footer),
+  ::view-transition-new(site-footer) {
+    animation-duration: .001s;
+  }
+}
+/* Topbar + footer don't need to crossfade — pinning them with stable
+   names keeps them visually still while the timeline content fades. */
+.page { view-transition-name: room; }
+.topbar { view-transition-name: topbar; }
+footer.site { view-transition-name: site-footer; }

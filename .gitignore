@@ -1,0 +1,46 @@
+node_modules/
+dist/
+# design-system build outputs (Claude Design bundle, the SSG bundle Emit
+# imports, and the browser timeline-controls island bundle). All rebuilt by the
+# prebuild step / CI / Pages, never committed.
+dist-ssg/
+dist-client/
+design-system/.preview/
+# Private vault content — cloned at build time by scripts/pages-prebuild.sh,
+# or cloned manually for local dev. Never committed to this repo.
+vault/
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.log
+
+# Cloudflare / Wrangler local state
+.wrangler/
+.dev.vars
+
+# Build-time API caches (Last.fm scrobbles etc.)
+.cache/
+
+# Lighthouse CI local run artifacts
+.lighthouseci/
+
+# Local-only perf/security measurement suites (Lighthouse, gitleaks, …)
+testing-suites/
+
+# Editor / OS
+.vscode/
+.idea/
+.cursor/
+Thumbs.db
+
+# Claude scratch / local notes
+.claude/
+
+# Work-in-progress / build scratch
+*.tmp
+*.bak
+*.swp
+*.swo
+.scratch/
+.tmp/

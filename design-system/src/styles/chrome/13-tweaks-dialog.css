@@ -1,0 +1,146 @@
+/* ── Tweaks panel ───────────────────────────────── */
+/* F9: the panel is now a native <dialog> opened with .showModal().
+   A <dialog> is display:none until [open], and the UA reveals it when
+   open — so the old `.open`-class display toggle is gone. We keep the
+   bottom-right anchored panel look by positioning dialog#tweaks itself
+   (showModal() centres by default; this overrides that to preserve the
+   established corner-panel design). The dialog is in the top layer, so
+   it sits above page content without a manual z-index. */
+dialog#tweaks {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: auto;
+  top: auto;
+  margin: 0;
+  z-index: 100;
+  width: 260px;
+  max-width: calc(100vw - 32px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  box-shadow: 0 8px 32px -12px oklch(0.1 0.02 280 / 0.5);
+}
+/* F9: a subtle dimmed overlay so the modal reads as modal. ::backdrop
+   only renders for dialogs opened via showModal(). */
+dialog#tweaks::backdrop {
+  background: oklch(0 0 0 / 0.4);
+  backdrop-filter: blur(1px);
+}
+#tweaks header {
+  padding: .55rem .75rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: baseline;
+  color: var(--mute);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  font-size: 10.5px;
+}
+#tweaks header .close {
+  cursor: pointer;
+  color: var(--mute);
+  border: none;
+  background: none;
+  font: inherit;
+  padding: 0;
+}
+#tweaks header .close:hover { color: var(--ink); }
+#tweaks .row-t {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .55rem .75rem;
+  border-bottom: 1px dashed var(--faint);
+  color: var(--ink);
+}
+#tweaks .row-t:last-child { border-bottom: none; }
+#tweaks .row-t .row-t-label { color: var(--mute); letter-spacing: 0.04em; }
+
+.tk-toggle {
+  width: 34px; height: 18px;
+  border-radius: 10px;
+  background: var(--faint);
+  position: relative;
+  cursor: pointer;
+  transition: background .15s;
+  border: none; padding: 0;
+}
+.tk-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform .15s;
+}
+.tk-toggle[aria-pressed="true"] { background: var(--accent); }
+.tk-toggle[aria-pressed="true"]::after { transform: translateX(16px); }
+
+/* F8 (WCAG 4.1.2): the accent control is now a native <fieldset> of
+   radio inputs. Strip the UA fieldset chrome and lay it out as the old
+   horizontal swatch row. */
+fieldset.tk-swatches {
+  display: flex;
+  gap: 6px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;       /* fieldsets default to min-content width */
+}
+/* The <legend class="row-t-label"> should read like the other row
+   labels in the panel. Native legends carry padding — zero it out. */
+fieldset.tk-swatches legend.row-t-label {
+  padding: 0;
+  margin-right: auto;
+  color: var(--mute);
+  letter-spacing: 0.04em;
+}
+/* F8: .tk-sw is now a <label> wrapping a visually-hidden radio <input>
+   plus a .tk-sw-dot colour swatch. The label is the positioning context
+   so the (focusable, sized) input can sit invisibly over the dot. */
+.tk-sw {
+  position: relative;
+  display: inline-flex;
+  width: 18px; height: 18px;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.tk-sw:hover { transform: scale(1.15); }
+/* F8 (WCAG 4.1.2): keep the radio FOCUSABLE and in the a11y tree — do
+   NOT display:none / visibility:hidden it. Size it to cover the swatch
+   and make it transparent; the visible state is rendered on the label. */
+.tk-sw input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The colour dot — the four selectable accents live here now. */
+.tk-sw-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  display: block;
+}
+.tk-sw[data-value="warm"]  .tk-sw-dot { background: oklch(0.65 0.09 65); }
+.tk-sw[data-value="pink"]  .tk-sw-dot { background: #f77bc9; }
+.tk-sw[data-value="blue"]  .tk-sw-dot { background: oklch(0.65 0.12 240); }
+.tk-sw[data-value="green"] .tk-sw-dot { background: oklch(0.65 0.12 150); }
+/* F8: selected state — :has(input:checked) draws a ring on the dot.
+   Box-shadow halo rather than outline so it doesn't clip the round
+   swatch. This is colour-independent (ink ring) per WCAG 1.4.1. */
+.tk-sw:has(input:checked) .tk-sw-dot {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ink);
+}
+/* F8 (WCAG 2.4.7): visible keyboard focus ring, using the accent-
+   independent --focus token (see F6). */
+.tk-sw:has(input:focus-visible) .tk-sw-dot {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+}

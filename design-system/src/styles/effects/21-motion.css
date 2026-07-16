@@ -1,0 +1,82 @@
+/* ── Chrome motion + hover polish ─────────────────
+   CSS-only "snappiness": an entrance rise for the hero band plus sharper
+   hover states site-wide. The entrance is deliberately hero-only — the
+   cross-document view transition above already animates page-to-page
+   navigation, speculation-rules prerender runs animations to completion
+   before activation, and a page-wide rise would hold the content column
+   at opacity 0 through the crossfade and push LCP back on every page.
+   Entrances and press-feel are transform/opacity; the row wash fades an
+   overlay's opacity; link/chip hovers transition colors (paint, but tiny
+   regions). Everything is switched off under prefers-reduced-motion.
+   No JS, no CSP impact. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Entrance: hero pieces stagger in (homepage landing only). */
+.hero > * { animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; }
+.hero > :nth-child(2) { animation-delay: .05s; }
+.hero > :nth-child(3) { animation-delay: .11s; }
+.hero > :nth-child(4) { animation-delay: .17s; }
+.hero > :nth-child(5) { animation-delay: .23s; }
+
+/* Rows: a surface tint + accent edge on hover, painted by an overlay
+   pseudo-element reaching .65rem past the text column. The row's own box
+   is untouched, so its border-bottom stays flush with the day dividers,
+   nothing bleeds into the mobile gutter, and the compact-density padding
+   needs no compensation. Opacity-only fade (compositor-friendly).
+   `isolation` keeps the negative-z overlay inside the row. Featured rows
+   keep their own background/border and get a border shift instead. */
+.row { position: relative; isolation: isolate; }
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -.65rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklch, var(--surface) 52%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+  opacity: 0;
+  transition: opacity .16s;
+  pointer-events: none;
+  z-index: -1;
+}
+.row:hover::before { opacity: 1; }
+.row[data-featured="true"]::before { content: none; }
+.row[data-featured="true"] { transition: border-color .16s; }
+.row[data-featured="true"]:hover {
+  border-color: color-mix(in oklch, var(--accent), var(--rule) 40%);
+}
+
+/* Action links: a crisper press-feel. */
+.home-actions a,
+.action-link {
+  transition: transform .14s, border-color .14s, background-color .14s, color .14s;
+}
+.home-actions a:hover,
+.action-link:hover { transform: translateY(-1px); }
+.home-actions a:active,
+.action-link:active { transform: translateY(0); }
+.action-link--primary::after {
+  display: inline-block;
+  transition: transform .14s;
+}
+.action-link--primary:hover::after { transform: translateX(3px); }
+
+/* Rail links: nudge right on hover, matching the accent color shift. */
+.group li a { transition: color .14s, translate .14s; }
+.group li a:hover { translate: 2px 0; }
+
+/* Filter chips + density buttons pick up the same timing. */
+.filter a, .timeline-density button { transition: color .14s, background-color .14s; }
+
+/* Motion off: entrances and hover transforms all collapse to static
+   (the row wash still appears, just instantly). */
+@media (prefers-reduced-motion: reduce) {
+  .hero > * { animation: none; }
+  .row::before { transition: none; }
+  .home-actions a:hover,
+  .action-link:hover { transform: none; }
+  .group li a:hover { translate: none; }
+  .action-link--primary:hover::after { transform: none; }
+}

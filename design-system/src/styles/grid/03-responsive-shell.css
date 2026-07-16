@@ -1,0 +1,65 @@
+/* The standard frame is intentionally one column. Page components may retain
+   old rail markup during migration, but rails are not part of the reading
+   surface and never take up a persistent column. */
+.page {
+  width: min(100%, var(--col));
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 16px 4.5rem;
+}
+.side-left, .side-right {
+  display: none;
+}
+@media (max-width: 860px) {
+  .topbar .status { display: none; }
+}
+@media (max-width: 760px) {
+  .page {
+    padding: 20px 16px 40px;
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .topbar { min-height: 4.5rem; }
+  .topbar .publication-mark {
+    grid-column: 1 / 6;
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    font-size: clamp(1.3rem, 5vw, 1.6rem);
+  }
+  .topbar .primary-nav { display: none; }
+  .topbar .mobile-menu {
+    grid-column: 6 / 10;
+    display: block;
+    position: relative;
+    font-family: var(--font-interface);
+  }
+  .topbar-meta { grid-column: 10 / 13; }
+  .topbar .mobile-menu summary {
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    color: var(--color-soft);
+    cursor: pointer;
+    list-style: none;
+    padding: .3rem .15rem;
+  }
+  .topbar .search-control { width: 3rem; height: 3rem; }
+  .topbar .mobile-menu summary::-webkit-details-marker { display: none; }
+  .topbar .mobile-menu[open] summary { color: var(--color-ink); }
+  .topbar .mobile-menu nav {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + .55rem);
+    left: -.5rem;
+    min-width: 10rem;
+    display: grid;
+    gap: 0;
+    padding: .35rem;
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 24px color-mix(in oklch, var(--color-canvas), transparent 30%);
+  }
+  .topbar .mobile-menu nav a { padding: .45rem .55rem; }
+}

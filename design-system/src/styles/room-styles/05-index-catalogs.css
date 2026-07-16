@@ -1,0 +1,162 @@
+/* ── Primary content surfaces ───────────────────── */
+/* These pages deliberately keep their own composition light; the shared page
+   frame supplies the reading width while the surfaces only establish rhythm. */
+.home-content { min-width: 0; }
+.home-intro { padding: .25rem 0 2.5rem; }
+.home-intro h1 {
+  margin: 0;
+  font: 600 clamp(1.65rem, 4vw, 2.35rem)/1 var(--font-mono);
+  letter-spacing: -.04em;
+}
+.home-intro h1 .dim,
+.home-intro p { color: var(--mute); font-weight: 400; }
+.home-intro__dot { color: var(--accent); }
+.home-intro p {
+  max-width: 52ch;
+  margin: .7rem 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.home-lead { padding-bottom: 2.25rem; }
+.home-lead__meta {
+  display: flex;
+  gap: .7rem;
+  color: var(--mute);
+  font: 10.5px/1.4 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: lowercase;
+}
+.home-lead__meta .kind { color: var(--accent-fg); }
+.home-lead h2 {
+  max-width: 24ch;
+  margin-top: .65rem;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.home-lead h2 a { border-bottom: none; }
+.home-lead > p {
+  max-width: 58ch;
+  margin-top: .8rem;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.home-recent { border-top: 1px solid var(--rule); }
+.home-archive-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--mute);
+  font: 11px/1.4 var(--font-mono);
+}
+
+.archive-listing { min-width: 0; }
+.archive-listing .timeline-head,
+.archive-title { margin-bottom: 1.5rem; }
+.archive-filters { margin: 0 0 1.5rem; }
+.archive-filters > summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--mute);
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: lowercase;
+}
+.archive-filters[open] > summary { margin-bottom: .65rem; color: var(--ink); }
+.archive-filters .filter {
+  margin-bottom: 0;
+  background: transparent;
+}
+.page--listening #scrobble-count { display: none; }
+.page--thoughts .notebook-day__head > span { display: none; }
+.page--thoughts .notebook-day { margin-top: 1.7rem; }
+
+/* ── Notebook ────────────────────────────────────── */
+.notebook-head { margin-bottom: 2rem; }
+.notebook-day { margin-top: 2.2rem; }
+.notebook-day:first-of-type { margin-top: 0; }
+.notebook-day__entries .row--thought {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.notebook-day__entries .row--thought .gutter { display: none; }
+.notebook-day__entries .row--thought .body {
+  padding-left: 1.1rem;
+  border-left-color: color-mix(in oklch, var(--accent), var(--rule) 78%);
+}
+.notebook-day__entries .row--thought .actions { padding-left: 1.1rem; }
+.home-notebook .notebook-day:nth-of-type(n+3) { display: none; }
+
+/* ── Topic paths ─────────────────────────────────── */
+.topic-kind-summary {
+  color: var(--mute);
+  font: 10.5px/1.6 var(--font-mono);
+}
+.topic-path__entries { margin-top: 1.75rem; }
+.topic-entry {
+  padding: 1.35rem 0;
+  border-bottom: 1px solid color-mix(in oklch, var(--rule), transparent 30%);
+}
+.topic-entry__meta {
+  display: flex;
+  gap: .75rem;
+  color: var(--mute);
+  font: 10.5px/1.4 var(--font-mono);
+  text-transform: lowercase;
+}
+.topic-entry__meta .kind { color: var(--accent-fg); }
+.topic-entry h2 {
+  margin-top: .45rem;
+  font-size: 18px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.topic-entry h2 a { border-bottom: none; }
+.topic-entry p {
+  margin-top: .35rem;
+  max-width: 58ch;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.topic-entry--thought h2 {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+@media (max-width: 480px) {
+  .feature-story__foot { align-items: start; flex-direction: column; }
+  .notebook-day__entries .row--thought .body,
+  .notebook-day__entries .row--thought .actions { padding-left: .75rem; }
+}
+
+/* ── search page ─────────────────────────────────── */
+.search-form {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+  align-items: center;
+}
+.search-form input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--faint);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.search-form button {
+  padding: 8px 12px;
+  border: 1px solid var(--faint);
+  border-radius: 4px;
+  background: var(--hover);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.search-form button:hover { border-color: var(--mute); }
+.search-status { margin: 0 0 16px; font-size: 11px; }
+.search-results .row { margin-bottom: 0; }

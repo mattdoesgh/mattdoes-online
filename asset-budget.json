@@ -1,0 +1,18 @@
+{
+  "perFileMaxKb": {
+    "_shared": 72,
+    "geo-background": 12,
+    "timeline-controls": 8,
+    "timeline-vendor": 200,
+    "theme-boot": 2,
+    "tweaks": 5,
+    "nav-prefetch": 3,
+    "home-cover": 5,
+    "fonts/": 150
+  },
+  "totals": {
+    "totalJsKb": 225,
+    "totalCssKb": 72,
+    "totalFontKb": 800
+  }
+}

@@ -1,0 +1,5 @@
+/* The HTML `hidden` attribute is supposed to imply `display: none`, but the
+   user-agent rule has the same specificity as our `.row { display: grid }`
+   and `.tl-divider { display: flex }`, so it loses. Force the override here
+   so the timeline controls can hide rows by toggling `.hidden`. */
+[hidden] { display: none !important; }

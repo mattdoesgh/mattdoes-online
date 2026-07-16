@@ -1,0 +1,3 @@
+/* Canonical design-system stylesheet. Emit bundles the same ordered source
+   into the public _shared.css asset; Vite derives the design bundle from it. */
+@import "./styles/index.css";

@@ -1,0 +1,40 @@
+/* ── About page — accented headings ──────────────────
+   Scoped via `.page.about` (set on <main> in templates/about.js) so the
+   tint never leaks to journal, making, or colophon posts. Applies to the
+   page h1 and every in-body heading level. */
+.page.about .post-head h1,
+.page.about .post-body h2,
+.page.about .post-body h3,
+.page.about .post-body h4,
+.page.about .post-body h5,
+.page.about .post-body h6 {
+  /* F6 (WCAG 1.4.3): accented headings are foreground text → --accent-fg.
+     Headings >=18.66px bold only need 3:1, but smaller h4-h6 are normal
+     text — --accent-fg clears 4.5:1 so all levels are safe. */
+  color: var(--accent-fg);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+}
+.pager a {
+  padding: .75rem 0;
+  border-bottom: none;
+  color: var(--ink);
+}
+.pager a:last-child { text-align: right; }
+/* F6 (WCAG 1.4.3): pager link hover colours text → --accent-fg. */
+.pager a:hover { color: var(--accent-fg); }
+.pager .d {
+  display: block;
+  color: var(--mute);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}

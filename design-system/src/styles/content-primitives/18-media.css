@@ -1,0 +1,5 @@
+/* ── Media embeds from ![[attachment]] ──────────── */
+.post-body img,
+.post-body audio,
+.post-body video { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 2px; }
+.post-body audio { width: 100%; }

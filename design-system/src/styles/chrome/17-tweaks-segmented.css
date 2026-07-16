@@ -1,0 +1,45 @@
+/* Three-state segmented control inside #tweaks (used by the
+   `local map` row). Mirrors the visual language of the existing
+   .tk-toggle / .tk-swatches without inventing new tokens. */
+.tk-seg {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.tk-seg button {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--rule);
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+  cursor: pointer;
+  text-transform: lowercase;
+}
+.tk-seg button:last-child { border-right: none; }
+.tk-seg button:hover { color: var(--ink); }
+.tk-seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Tiny help line below the local-map row — used to surface the
+   one-time consent text "coordinates aren't stored" without
+   hijacking the rest of the panel layout. */
+#tweaks .row-t.help {
+  padding-top: 0;
+  padding-bottom: .55rem;
+  display: block;
+}
+#tweaks .row-t.help .note {
+  color: var(--mute);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 100%;
+}

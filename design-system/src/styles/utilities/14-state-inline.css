@@ -1,0 +1,42 @@
+/* F19: empty-state text uses this class — confirmed present, yields a
+   muted foreground colour. */
+.muted { color: var(--mute); }
+
+.broken {
+  color: var(--mute);
+  border-bottom: 1px dotted var(--faint);
+  cursor: help;
+}
+
+/* ── F19: classes for inline styles migrated out of templates ──────
+   (audit item 19 — moving authored inline presentation into CSS so
+   style-src can eventually be tightened.) */
+/* Tag list at the foot of a post. */
+.post-tags {
+  margin-top: 1.25rem;
+}
+/* "source:" line under a post body (e.g. cross-post attribution). */
+.post-source {
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px dashed var(--faint);
+  font-size: 11px;
+  color: var(--mute);
+  font-family: var(--font-mono);
+}
+/* Small round now-playing indicator, used as <span class="dot now-dot">.
+   The dot fill is decorative, so it stays on --accent (not --accent-fg). */
+.now-dot {
+  display: inline-block;
+  width: .5rem; height: .5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: .25rem;
+}
+/* Inline-code chip in the colophon ("ic" = inline code). */
+.ic {
+  font-family: var(--font-mono);
+  background: var(--faint);
+  padding: 1px 5px;
+  border-radius: 2px;
+}

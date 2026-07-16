@@ -1,0 +1,93 @@
+/* Canonical self-hosted faces for the public site and design bundle.
+   Emit copies this directory's WOFF2 files to /fonts/. Relative URLs keep the
+   same declarations portable into the design bundle. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('./fonts/Archivo-latin.woff2') format('woff2');
+  font-stretch: 62% 125%;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 102.29%;
+  ascent-override: 85.84%;
+  descent-override: 20.53%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('./fonts/Newsreader-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia');
+  size-adjust: 91.75%;
+  ascent-override: 80.11%;
+  descent-override: 28.88%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./fonts/InstrumentSans-latin.woff2') format('woff2');
+  font-stretch: 75% 100%;
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 102.74%;
+  ascent-override: 94.42%;
+  descent-override: 24.33%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Azeret Mono';
+  src: url('./fonts/AzeretMono-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Azeret Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  size-adjust: 108.32%;
+  ascent-override: 86.51%;
+  descent-override: 21.23%;
+  line-gap-override: 0%;
+}
+
+/* Transitional faces remain until every legacy selector has migrated to the
+   semantic redesign tokens. Phase 8 owns their removal. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/JetBrainsMono-Light.woff2') format('woff2');
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/JetBrainsMono-Medium.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/JetBrainsMono-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}

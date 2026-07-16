@@ -1,0 +1,134 @@
+/* ── Colophon doc primitives ───────────────────── */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--mute);
+  text-transform: lowercase;
+  letter-spacing: 0.14em;
+  padding: 2rem 0 .4rem;
+  margin: 0 0 .75rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.section-label .n {
+  /* F6 (WCAG 1.4.3): section number is small text → --accent-fg. */
+  color: var(--accent-fg);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.blurb {
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  max-width: 58ch;
+}
+.doc-body { font-size: 13.5px; line-height: 1.65; margin-bottom: 1rem; max-width: 60ch; }
+.doc-body p { margin: 0 0 .75rem; }
+.doc-body code {
+  font-family: var(--font-mono);
+  font-size: .9em;
+  background: var(--faint);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+.doc-body ul { padding-left: 1.3rem; margin: 0 0 .75rem; }
+
+pre.tree {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  padding: .75rem 0;
+  margin: 0 0 1.25rem;
+  border-top: 1px dashed var(--faint);
+  border-bottom: 1px dashed var(--faint);
+  overflow-x: auto;
+  white-space: pre;
+}
+pre.tree .b { color: var(--faint); }
+pre.tree .f { color: var(--mute); }
+pre.tree .d { color: var(--ink); }
+pre.tree .d::after { content: "/"; opacity: .45; }
+/* F6 (WCAG 1.4.3): highlighted tree node is foreground text → --accent-fg. */
+pre.tree .hl { color: var(--accent-fg); }
+pre.tree .note { color: var(--mute); font-style: italic; }
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.7;
+  padding: .9rem 1rem;
+  background: var(--hover);
+  margin: 0 0 1.25rem;
+  border-left: 2px solid var(--accent);
+  white-space: pre;
+  overflow-x: auto;
+}
+.code-block .c { color: var(--mute); }
+.code-block .k { color: var(--ink); font-weight: 500; }
+/* F6 (WCAG 1.4.3): code-block value token is foreground text → --accent-fg. */
+.code-block .v { color: var(--accent-fg); }
+.code-block .s { color: var(--ink); }
+.code-block .d { color: var(--faint); }
+
+.routes {
+  display: grid;
+  grid-template-columns: auto 20px 1fr;
+  gap: .5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: .75rem 0;
+  margin: 0 0 1.25rem;
+  border-top: 1px dashed var(--faint);
+  border-bottom: 1px dashed var(--faint);
+  align-items: baseline;
+}
+/* F6 (WCAG 1.4.3): route "from" path is foreground text → --accent-fg. */
+.routes .from { color: var(--accent-fg); }
+.routes .arr { color: var(--faint); text-align: center; }
+.routes .to { color: var(--ink); }
+.routes .to .dim { color: var(--mute); }
+
+table.schema {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 0 0 1.25rem;
+}
+table.schema th, table.schema td {
+  text-align: left;
+  padding: .5rem .75rem .5rem 0;
+  border-bottom: 1px dashed var(--faint);
+  vertical-align: top;
+  font-weight: 400;
+}
+table.schema thead th {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+}
+table.schema .key {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  white-space: nowrap;
+}
+table.schema .type {
+  font-family: var(--font-mono);
+  /* F6 (WCAG 1.4.3): schema type cell is small text → --accent-fg. */
+  color: var(--accent-fg);
+  font-size: 11px;
+  white-space: nowrap;
+}
+table.schema .req {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* F6 (WCAG 1.4.3): required-flag cell is small text → --accent-fg. */
+table.schema .req.y { color: var(--accent-fg); }

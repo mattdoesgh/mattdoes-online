@@ -1,0 +1,52 @@
+/* mattdoes.online — legacy public rule stream during Phase 1
+   Warm off-white, mono type, subtle rules, restrained accent.
+   Three-column desktop → single-column mobile. */
+
+/* Cross-Document View Transitions (Chromium). Lets the geo background
+   element morph between page loads instead of being snapshot/cross-faded.
+   Other browsers ignore both the at-rule and view-transition-name. */
+@view-transition { navigation: auto; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* `position: relative` + explicit z-index here gives <body> its own
+   stacking context, so #geo-bg's `z-index: -1` lands behind body
+   content but stays above the page-canvas background painted by
+   <html>. Without this, z-index: -1 disappears beneath the html
+   element's background and the SVG is invisible. */
+body { min-height: 100vh; position: relative; z-index: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--faint);
+  transition: border-color .15s, color .15s;
+}
+a:hover { border-bottom-color: var(--ink); }
+a.plain { border-bottom: none; }
+/* F6 (WCAG 1.4.3): link text uses the contrast-safe --accent-fg.
+   Decorative borders may stay on --accent. */
+a.plain:hover { color: var(--accent-fg); }
+a.accent { color: var(--accent-fg); border-bottom-color: transparent; }
+a.accent:hover { border-bottom-color: var(--accent-fg); }
+
+/* Keyboard focus: a single rule covers links, buttons, summary, and any
+   tabbable element. `:focus-visible` so mouse clicks don't leave a ring.
+   F6 (WCAG 2.4.7 / 1.4.11): outline uses --focus (accent-independent,
+   >=3:1 in both themes) instead of the user-selectable --accent, which
+   failed contrast in light mode. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 1px;
+}

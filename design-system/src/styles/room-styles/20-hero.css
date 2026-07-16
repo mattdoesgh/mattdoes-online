@@ -1,0 +1,68 @@
+/* ── Hero band (homepage) ─────────────────────────
+   First child of main.page, spanning every grid column. Pure CSS —
+   entrance motion lives in the "chrome motion" block below and is
+   disabled under prefers-reduced-motion. Colors stay on the existing
+   tokens so theme + accent choices apply untouched. */
+.hero {
+  grid-column: 1 / -1;
+  padding: 2.4rem 0 2rem;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.hero .hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mute);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  margin: 0 0 .4rem;
+}
+.hero .hero-title {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6.5vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0 0 .85rem;
+  text-wrap: balance;
+}
+/* Weight 400, not 300: the Light face is declared but has never been
+   fetched by any page — using it here would add a whole woff2 to the
+   homepage's critical path and reflow the wordmark on swap. */
+.hero .hero-title .dim { color: var(--mute); font-weight: 400; }
+/* Decorative full stop — accent is fine here (not text carrying meaning). */
+.hero .hero-title .hero-dot { color: var(--accent); }
+.hero .hero-tagline {
+  font-family: var(--font-ui);
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--mute);
+  max-width: 52ch;
+  margin: 0;
+}
+.hero .hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.8rem;
+  margin-top: 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mute);
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+}
+.hero .hero-stats .s { white-space: nowrap; }
+.hero .hero-stats .s .n {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.hero .hero-actions { margin-top: 1.4rem; }
+@media (max-width: 760px) {
+  .hero { padding: 1.4rem 0 1.5rem; }
+  .hero .hero-stats { gap: .4rem 1.2rem; }
+}
